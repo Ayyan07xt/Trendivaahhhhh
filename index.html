@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRENDIVAAH | Premium Luxury Fashion</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #d4af37;
+            --bg: #fafafa;
+            --text: #1a1a1a;
+            --font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font); color: var(--text); background: var(--bg); overflow-x: hidden; line-height: 1.6; }
+        
+        /* Utility Classes */
+        .hidden { display: none !important; }
+        .btn-primary { background: var(--primary); color: #fff; padding: 15px 25px; border: none; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; width: 100%; transition: 0.3s; }
+        .btn-primary:hover { background: #333; }
+
+        /* Navbar */
+        nav { position: sticky; top: 0; background: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; z-index: 1000; }
+        .logo { font-weight: 900; letter-spacing: 3px; font-size: 1.4rem; cursor: pointer; }
+        .nav-icons a { color: #000; margin-left: 15px; font-size: 1.2rem; text-decoration: none; }
+
+        /* Hero Section */
+        .hero { height: 60vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center; padding: 20px; }
+        .hero h1 { font-size: 2.2rem; letter-spacing: 5px; margin-bottom: 10px; }
+        .hero p { font-weight: 300; letter-spacing: 2px; }
+
+        /* Horizontal Sliders */
+        .section-title { padding: 30px 20px 10px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+        .slider-container { display: flex; overflow-x: auto; padding: 10px 20px 20px; gap: 15px; scrollbar-width: none; }
+        .slider-container::-webkit-scrollbar { display: none; }
+        
+        .product-card { min-width: 170px; background: #fff; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .product-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 4px 4px 0 0; }
+        .product-info { padding: 12px; }
+        .product-info h3 { font-size: 0.85rem; font-weight: 500; margin-bottom: 5px; color: #555; }
+        .product-info p { font-weight: 700; font-size: 0.9rem; }
+
+        /* Product Detail View */
+        .detail-view { padding: 20px; background: #fff; min-height: 100vh; }
+        .detail-img { width: 100%; height: 450px; object-fit: cover; border-radius: 8px; }
+        .detail-content { padding: 20px 0; }
+        .detail-price { font-size: 1.8rem; font-weight: 700; margin: 10px 0; }
+        .size-box { display: flex; gap: 10px; margin: 15px 0 25px; }
+        .size-btn { border: 1px solid #ddd; padding: 10px 18px; background: #fff; cursor: pointer; transition: 0.3s; }
+        .size-btn.active { background: #000; color: #fff; border-color: #000; }
+
+        /* Checkout Form */
+        .checkout-container { padding: 20px; max-width: 500px; margin: auto; }
+        .order-summary { background: #f0f0f0; padding: 20px; border-radius: 8px; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        input, textarea { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        .whatsapp-btn { background: #25d366; color: white; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; padding: 15px; border-radius: 5px; margin-top: 15px; font-weight: 600; }
+
+        /* Footer */
+        footer { background: #000; color: #fff; padding: 40px 20px; text-align: center; margin-top: 50px; }
+        .footer-logo { font-size: 1.5rem; letter-spacing: 4px; margin-bottom: 20px; }
+        .trust-icons { display: flex; justify-content: space-around; padding: 20px 0; border-top: 1px solid #333; margin-top: 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showPage('home-page')">TRENDIVAAH</div>
+        <div class="nav-icons">
+            <a href="https://instagram.com/Trendivaah" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/917757007795" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </nav>
+
+    <div id="home-page" class="page">
+        <section class="hero">
+            <h1>TRENDIVAAH</h1>
+            <p>LUXURY IN EVERY STITCH</p>
+        </section>
+
+        <div id="dynamic-sections">
+            </div>
+
+        <section style="padding: 40px 20px; background: #fff; text-align: center;">
+            <h2 style="letter-spacing: 2px;">JOIN THE CLUB</h2>
+            <p style="color: #666; margin-bottom: 20px;">Get updates on new drops and exclusive offers.</p>
+            <input type="email" placeholder="Enter your email" style="max-width: 300px; margin-bottom: 10px;">
+            <button class="btn-primary" style="max-width: 300px;">SUBSCRIBE</button>
+        </section>
+    </div>
+
+    <div id="product-page" class="page hidden">
+        <div class="detail-view">
+            <button onclick="showPage('home-page')" style="background:none; border:none; margin-bottom: 20px; font-size: 1rem; cursor:pointer;">← BACK</button>
+            <img id="main-product-img" class="detail-img" src="" alt="Product">
+            <div class="detail-content">
+                <h2 id="main-product-name">Product Name</h2>
+                <p id="main-product-price" class="detail-price">₹0.00</p>
+                
+                <p style="color: #666; margin-bottom: 10px;">Select Size</p>
+                <div class="size-box">
+                    <button class="size-btn" onclick="selectSize(this)">S</button>
+                    <button class="size-btn active" onclick="selectSize(this)">M</button>
+                    <button class="size-btn" onclick="selectSize(this)">L</button>
+                    <button class="size-btn" onclick="selectSize(this)">XL</button>
+                </div>
+
+                <button class="btn-primary" onclick="goToCheckout()">BUY IT NOW</button>
+                
+                <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <h4>Product Description</h4>
+                    <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">
+                        Handcrafted with premium fabrics. Designed for the modern individual who values both comfort and high-end aesthetics. 
+                        Dry clean only recommended for longevity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout-page" class="page hidden">
+        <div class="checkout-container">
+            <button onclick="showPage('product-page')" style="background:none; border:none; margin-bottom: 20px; cursor:pointer;">← BACK TO PRODUCT</button>
+            <h2 style="margin-bottom: 20px;">Complete Your Order</h2>
+            
+            <div class="order-summary">
+                <p><strong>Item:</strong> <span id="summary-name"></span></p>
+                <p><strong>Size:</strong> <span id="summary-size"></span></p>
+                <p><strong>Total:</strong> <span id="summary-price"></span></p>
+            </div>
+
+            <form id="order-form">
+                <div class="form-group">
+                    <input type="text" id="cust_name" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="cust_phone" placeholder="Phone Number (e.g. 9876543210)" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="cust_address" rows="3" placeholder="Full Delivery Address with Pincode" required></textarea>
+                </div>
+                <button type="submit" id="submit-btn" class="btn-primary">PLACE ORDER NOW</button>
+            </form>
+
+            <a href="#" id="wa-order-link" class="whatsapp-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-logo">TRENDIVAAH</div>
+        <p>Premium Luxury Streetwear & Ethnic Wear</p>
+        <div class="trust-icons">
+            <span><i class="fas fa-truck"></i><br>Fast Delivery</span>
+            <span><i class="fas fa-undo"></i><br>Easy Return</span>
+            <span><i class="fas fa-lock"></i><br>Secure Ordering</span>
+        </div>
+        <p style="font-size: 0.7rem; margin-top: 30px; opacity: 0.5;">&copy; 2026 TRENDIVAAH. Designed for Excellence.</p>
+    </footer>
+
+    <script>
+        // --- CONFIGURATION ---
+        const WHATSAPP_NUMBER = "917757007795";
+        const EMAILJS_SERVICE_ID = "service_fmye969";
+        const EMAILJS_TEMPLATE_ID = "template_gqozdiy";
+        const EMAILJS_PUBLIC_KEY = "PWX95xRab_1cjM8Lh";
+
+        // Initialize EmailJS
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        // --- DATA ---
+        const categories = [
+            { name: "Shirts", price: "₹1,499", img: "https://images.unsplash.com/photo-1596755094514-f87034a2612d?w=400" },
+            { name: "T-Shirts", price: "₹899", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400" },
+            { name: "Jeans", price: "₹2,199", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400" },
+            { name: "Jackets", price: "₹3,999", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400" },
+            { name: "Kurtas", price: "₹1,899", img: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=400" },
+            { name: "Casual Shoes", price: "₹2,999", img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400" },
+            { name: "Formal Shoes", price: "₹4,299", img: "https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=400" },
+            { name: "Jewellery", price: "₹1,299", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400" }
+        ];
+
+        let selectedProduct = { name: '', price: '', img: '', size: 'M' };
+
+        // --- NAVIGATION ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // --- CORE FUNCTIONS ---
+        function loadHome() {
+            const container = document.getElementById('dynamic-sections');
+            categories.forEach(cat => {
+                let section = document.createElement('div');
+                section.innerHTML = `
+                    <h2 class="section-title">${cat.name}</h2>
+                    <div class="slider-container">
+                        ${[1,2,3,4,5,6,7,8,9,10].map(i => `
+                            <div class="product-card" onclick="openProduct('${cat.name} Edition ${i}', '${cat.price}', '${cat.img}')">
+                                <img src="${cat.img}" alt="${cat.name}">
+                                <div class="product-info">
+                                    <h3>${cat.name} Premium</h3>
+                                    <p>${cat.price}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+        }
+
+        function openProduct(name, price, img) {
+            selectedProduct = { name, price, img, size: 'M' };
+            document.getElementById('main-product-name').innerText = name;
+            document.getElementById('main-product-price').innerText = price;
+            document.getElementById('main-product-img').src = img;
+            showPage('product-page');
+        }
+
+        function selectSize(btn) {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedProduct.size = btn.innerText;
+        }
+
+        function goToCheckout() {
+            document.getElementById('summary-name').innerText = selectedProduct.name;
+            document.getElementById('summary-price').innerText = selectedProduct.price;
+            document.getElementById('summary-size').innerText = selectedProduct.size;
+            
+            // Update WhatsApp Link
+            const waText = encodeURIComponent(`Hello Trendivaah, I want to order:\n\n*Product:* ${selectedProduct.name}\n*Size:* ${selectedProduct.size}\n*Price:* ${selectedProduct.price}`);
+            document.getElementById('wa-order-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+            
+            showPage('checkout-page');
+        }
+
+        // --- FORM SUBMISSION ---
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.innerText = "SABAR KAREIN (Sending...)";
+            btn.disabled = true;
+
+            const params = {
+                product_name: selectedProduct.name,
+                product_size: selectedProduct.size,
+                product_price: selectedProduct.price,
+                customer_name: document.getElementById('cust_name').value,
+                customer_phone: document.getElementById('cust_phone').value,
+                customer_address: document.getElementById('cust_address').value
+            };
+
+            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params)
+                .then(() => {
+                    alert("Shukriya! Aapka order mil gaya hai. Hum jald contact karenge.");
+                    showPage('home-page');
+                    e.target.reset();
+                    btn.innerText = "PLACE ORDER NOW";
+                    btn.disabled = false;
+                })
+                .catch((err) => {
+                    alert("Kuch galti hui. Kripya WhatsApp se order karein.");
+                    btn.innerText = "PLACE ORDER NOW";
+                    btn.disabled = false;
+                });
+        });
+
+        // Init
+        loadHome();
+    </script>
+</body>
+</html>
